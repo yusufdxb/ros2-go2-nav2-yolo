@@ -24,7 +24,7 @@ locomotion stack.
 | GO2 locomotion | GO2 spawns and walks (CHAMP quadruped gait controller) | Gazebo Classic |
 | Mapping | SLAM Toolbox builds a 2D occupancy map from LiDAR scans | Gazebo Classic |
 | Navigation | Nav2 plans and executes paths to goal poses (Regulated Pure Pursuit controller) | Gazebo Classic |
-| Person detection to goal | Detection publishes a Nav2 goal, robot walks to ~0.8 m standoff in front of person | Gazebo Classic |
+| Person position to goal | `sim_person_detector` publishes the known model position as a Nav2 goal, robot walks to ~0.8 m standoff in front of person | Gazebo Classic |
 | YOLOv8n inference | 53 ms mean latency, 18.8 fps ([RESULTS.md](RESULTS.md)) | CPU, synthetic 640x480 frames |
 | Startup reliability | DDS/TF/SLAM startup race conditions documented and fixed (see [Key Design Decisions](#key-design-decisions--bug-fixes)) | Gazebo Classic |
 | `detector_node` | YOLOv8n + RealSense depth fusion, included alongside the sim path | Source in this repo |

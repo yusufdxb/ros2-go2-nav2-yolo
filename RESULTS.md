@@ -40,8 +40,8 @@ _The GO2 camera runs at 30 fps._
 
 ## Navigation Performance (Gazebo Simulation)
 
-Navigation benchmarks run with the full Gazebo + Nav2 + CHAMP stack. The benchmark
-script is at `evaluation/nav_benchmark.py`.
+The benchmark script `evaluation/nav_benchmark.py` targets the full Gazebo + Nav2 + CHAMP stack;
+recording its trial results is on the Roadmap.
 
 ```bash
 source ~/go2_sim_env.sh
@@ -73,7 +73,7 @@ The Nav2 parameter choices (RPP controller, inflation radius, SLAM throttle) are
 |---|---|---|
 | YOLOv8n inference | 53.22 ms mean, 56.7 ms p95, 18.8 fps | CPU, synthetic 640x480 frames, 100 runs after 10 warmup |
 | YOLOv8s inference | 116.7 ms mean, 120.88 ms p95, 8.6 fps | CPU, synthetic 640x480 frames, 100 runs after 10 warmup |
-| Nav2 parameters | Table above | Gazebo + Nav2 + CHAMP stack |
+| Nav2 parameters | Chosen values and rationale (table above) | Gazebo + Nav2 + CHAMP configuration |
 
 ## Limitations
 
