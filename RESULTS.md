@@ -30,19 +30,18 @@ Measured on synthetic 640×480 RGB frames (GO2 camera resolution).
 | yolov8n.pt | 53.22 ms | 56.7 ms | 18.8 fps | CPU |
 | yolov8s.pt | 116.7 ms | 120.88 ms | 8.6 fps | CPU |
 
-_GO2 camera runs at 30 fps. Both models have sufficient headroom for real-time detection._
+_The GO2 camera runs at 30 fps._
 
 > **Custom-trained model**: `go2_yolo_detector/` uses a YOLOv8n fine-tuned on 4 GO2-specific
 > classes (`owner_person`, `wrist_marker`, `phone_marker`, `follow_marker`).
-> Training scripts are in `training/`. mAP metrics pending training run completion.
+> Training scripts are in `training/`.
 
 ---
 
 ## Navigation Performance (Gazebo Simulation)
 
-Navigation benchmarks are collected with the full Gazebo + Nav2 + CHAMP stack running.
-The benchmark script is at `evaluation/nav_benchmark.py`: run it with the stack active
-and paste results here.
+Navigation benchmarks run with the full Gazebo + Nav2 + CHAMP stack. The benchmark
+script is at `evaluation/nav_benchmark.py`.
 
 ```bash
 source ~/go2_sim_env.sh
@@ -52,8 +51,7 @@ ros2 launch go2_yolo_bringup yolo_nav_launch.py        # T3
 python3 evaluation/nav_benchmark.py --trials 10 --goal-x 2.0 --goal-y 0.0
 ```
 
-Results will be appended here once collected on target hardware. The Nav2 parameter choices
-(RPP controller, inflation radius, SLAM throttle) are documented below.
+The Nav2 parameter choices (RPP controller, inflation radius, SLAM throttle) are documented below.
 
 ---
 
@@ -66,3 +64,23 @@ Results will be appended here once collected on target hardware. The Nav2 parame
 | `FollowPath.max_angular_vel` | 1.0 rad/s | Prevents yaw overshoot |
 | `inflation_radius` | 0.35 m | GO2 body radius + margin |
 | `slam_params.yaml throttle_scans` | 3 | Reduces SLAM queue saturation |
+
+---
+
+## Validation
+
+| Component | Evidence | Environment |
+|---|---|---|
+| YOLOv8n inference | 53.22 ms mean, 56.7 ms p95, 18.8 fps | CPU, synthetic 640x480 frames, 100 runs after 10 warmup |
+| YOLOv8s inference | 116.7 ms mean, 120.88 ms p95, 8.6 fps | CPU, synthetic 640x480 frames, 100 runs after 10 warmup |
+| Nav2 parameters | Table above | Gazebo + Nav2 + CHAMP stack |
+
+## Limitations
+
+- Navigation trial results from `evaluation/nav_benchmark.py` are not yet collected.
+- mAP for the custom-trained model is not yet reported.
+
+## Roadmap
+
+- Run `nav_benchmark.py` (10 trials) on the Gazebo stack and record results here.
+- Report mAP for the custom YOLOv8n model.

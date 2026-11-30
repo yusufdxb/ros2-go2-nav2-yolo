@@ -17,17 +17,19 @@ locomotion stack.
 
 ---
 
-## What Works Now
+## Validation
 
-- GO2 spawns and walks in Gazebo Classic (CHAMP quadruped gait controller)
-- SLAM Toolbox builds a 2D occupancy map from LiDAR scans
-- Nav2 plans and executes paths to goal poses (Regulated Pure Pursuit controller)
-- Person detection → Nav2 goal → robot walks to ~0.8 m standoff in front of person
-- YOLOv8n: 53 ms mean inference latency, 18.8 fps on CPU, real-time capable on GO2 hardware
-- All DDS/TF/SLAM startup race conditions documented and fixed (see [Key Design Decisions](#key-design-decisions--bug-fixes))
-- Real-hardware `detector_node` (YOLOv8n + RealSense depth fusion) included alongside the sim path
+| Component | Evidence | Environment |
+|---|---|---|
+| GO2 locomotion | GO2 spawns and walks (CHAMP quadruped gait controller) | Gazebo Classic |
+| Mapping | SLAM Toolbox builds a 2D occupancy map from LiDAR scans | Gazebo Classic |
+| Navigation | Nav2 plans and executes paths to goal poses (Regulated Pure Pursuit controller) | Gazebo Classic |
+| Person detection to goal | Detection publishes a Nav2 goal, robot walks to ~0.8 m standoff in front of person | Gazebo Classic |
+| YOLOv8n inference | 53 ms mean latency, 18.8 fps ([RESULTS.md](RESULTS.md)) | CPU, synthetic 640x480 frames |
+| Startup reliability | DDS/TF/SLAM startup race conditions documented and fixed (see [Key Design Decisions](#key-design-decisions--bug-fixes)) | Gazebo Classic |
+| `detector_node` | YOLOv8n + RealSense depth fusion, included alongside the sim path | Source in this repo |
 
-> Benchmark data and Nav2 parameter justifications: [RESULTS.md](RESULTS.md)
+Benchmark data and Nav2 parameter justifications: [RESULTS.md](RESULTS.md)
 
 ---
 
@@ -386,15 +388,6 @@ data_files=[
 
 ---
 
-## Known Issues
-
-- **Scan TF drops:** Persistent `"hokuyo_frame earlier than all data in transform cache"` warnings. Navigation works despite occasional drops.
-- **Odometry drift:** CHAMP state estimation drifts over long distances. Fine for short demos.
-- **Robot gets stuck:** If the robot wanders far before T3 launches, the SLAM costmap may have phantom obstacles blocking the path. Kill everything and restart for a clean map.
-- **Slow startup:** SLAM needs 20-30 s to initialize. The `map` frame will not exist in RViz until the first scan is processed successfully.
-
----
-
 ## Custom YOLO Training Pipeline
 
 The repo includes a pipeline for collecting and training on simulation data.
@@ -434,6 +427,21 @@ bash training/train.sh --data ~/datasets/go2_perception/data.yaml --epochs 50
 | `training/auto_label.py` | Auto-labeler using Gazebo model states (in development) |
 | `training/train.sh` | YOLOv8 training orchestrator |
 | `training/export_model.sh` | Export to TorchScript/ONNX |
+
+---
+
+## Limitations
+
+- **Scan TF drops:** Persistent `"hokuyo_frame earlier than all data in transform cache"` warnings. Navigation works despite occasional drops.
+- **Odometry drift:** CHAMP state estimation drifts over long distances. Fine for short demos.
+- **Robot gets stuck:** If the robot wanders far before T3 launches, the SLAM costmap may have phantom obstacles blocking the path. Kill everything and restart for a clean map.
+- **Slow startup:** SLAM needs 20-30 s to initialize. The `map` frame will not exist in RViz until the first scan is processed successfully.
+- **Detection in simulation:** the Gazebo software renderer is too synthetic for YOLOv8n, so simulation uses `sim_person_detector` and `detector_node` is the real-camera path.
+
+## Roadmap
+
+- Collect `nav_benchmark.py` navigation results from the Gazebo stack and add them to [RESULTS.md](RESULTS.md).
+- Report mAP for the custom four-class YOLOv8n model.
 
 ---
 
