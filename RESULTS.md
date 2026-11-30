@@ -77,8 +77,7 @@ The Nav2 parameter choices (RPP controller, inflation radius, SLAM throttle) are
 
 ## Limitations
 
-- Navigation trial results from `evaluation/nav_benchmark.py` are not yet collected.
-- mAP for the custom-trained model is not yet reported.
+- Measured results cover detector latency and throughput; navigation trials (`evaluation/nav_benchmark.py`) and custom-model mAP are on the Roadmap.
 
 ## Roadmap
 
