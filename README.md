@@ -451,6 +451,8 @@ bash training/train.sh --data ~/datasets/go2_perception/data.yaml --epochs 50
 - [chvmp/champ](https://github.com/chvmp/champ), CHAMP quadruped controller
 - [unitreerobotics/unitree_ros](https://github.com/unitreerobotics/unitree_ros), GO2 URDF/meshes
 
+The GO2 meshes in `go2_description` are copyright Unitree Robotics and under the BSD-3-Clause licence ([text](go2_description/meshes/LICENSE.unitree)), not under this repository's MIT licence.
+
 ---
 
 ## Author

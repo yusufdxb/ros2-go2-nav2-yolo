@@ -5,6 +5,7 @@
   <description>Unitree GO2 robot description with RGB-D camera for YOLO</description>
   <maintainer email="user@todo.todo">user</maintainer>
   <license>MIT</license>
+  <license file="meshes/LICENSE.unitree">BSD-3-Clause</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
