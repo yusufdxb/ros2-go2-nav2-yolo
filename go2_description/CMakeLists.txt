@@ -7,6 +7,14 @@ install(DIRECTORY xacro meshes config dae
   DESTINATION share/${PROJECT_NAME}
 )
 
+install(DIRECTORY licenses
+  DESTINATION share/${PROJECT_NAME}
+)
+
+install(FILES THIRD_PARTY.md
+  DESTINATION share/${PROJECT_NAME}
+)
+
 install(PROGRAMS xacro/xacro_no_decl.sh
   DESTINATION share/${PROJECT_NAME}/xacro
 )

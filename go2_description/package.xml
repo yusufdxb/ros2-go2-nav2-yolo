@@ -5,6 +5,10 @@
   <description>Unitree GO2 robot description with RGB-D camera for YOLO</description>
   <maintainer email="user@todo.todo">user</maintainer>
   <license>MIT</license>
+  <!-- MIT covers this repository's own files. THIRD_PARTY.md says which of the others belongs to which file. -->
+  <license file="licenses/BSD-3-Clause.txt">BSD-3-Clause</license>
+  <license file="licenses/Apache-2.0.txt">Apache-2.0</license>
+  <license>BSD</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
